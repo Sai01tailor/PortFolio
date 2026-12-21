@@ -9,8 +9,8 @@ The included content belongs to Sai Tailor and is sample content for customisati
 Use GitHub's **Use this template** button if available, or fork/clone this repository:
 
 ```sh
-git clone https://github.com/Sai01tailor/PotFolio.git
-cd PotFolio/PortFolio
+git clone https://github.com/Sai01tailor/PortFolio.git
+cd PortFolio/PortFolio
 npm ci
 npm run dev
 ```
