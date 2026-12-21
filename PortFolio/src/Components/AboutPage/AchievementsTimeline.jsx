@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import axiosClient from '../../api/axiosClient';
+import { motion as Motion } from 'motion/react';
+import portfolioClient from '../../api/portfolioClient';
 
 const AchievementsTimeline = () => {
     const [achievements, setAchievements] = useState([]);
@@ -13,7 +13,7 @@ const AchievementsTimeline = () => {
             try {
                 setLoading(true);
                 setError(null);
-                const data = await axiosClient.get('/api/v1/timeline');
+                const data = await portfolioClient.get('/api/v1/timeline');
                 if (isMounted) {
                     setAchievements(Array.isArray(data) ? data : []);
                 }
@@ -76,7 +76,7 @@ const AchievementsTimeline = () => {
     return (
         <div className="w-full px-6 sm:px-12 md:px-20 py-12 md:py-16">
             {/* Section Title */}
-            <motion.h2 
+            <Motion.h2
                 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-16 text-center"
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -84,7 +84,7 @@ const AchievementsTimeline = () => {
                 transition={{ duration: 0.6 }}
             >
                 ACHIEVEMENTS
-            </motion.h2>
+            </Motion.h2>
 
             {loading ? (
                 <div className="py-20 text-center">
@@ -98,7 +98,7 @@ const AchievementsTimeline = () => {
                 </div>
             ) : (
                 /* Timeline Container */
-                <motion.div 
+                <Motion.div
                     className="relative max-w-5xl mx-auto"
                     variants={containerVariants}
                     initial="initial"
@@ -130,7 +130,7 @@ const AchievementsTimeline = () => {
                         {achievements.map((achievement, index) => {
                             const isLeft = (achievement.side || (index % 2 === 0 ? 'left' : 'right')) === 'left';
                             return (
-                                <motion.div
+                                <Motion.div
                                     key={achievement.id || index}
                                     className={`flex items-center justify-center md:justify-start ${
                                         isLeft 
@@ -145,7 +145,7 @@ const AchievementsTimeline = () => {
                                             ? 'md:pr-16 md:mr-8 md:text-right' 
                                             : 'md:pl-16 md:ml-8 md:text-left'
                                     }`}>
-                                        <motion.div
+                                        <Motion.div
                                             className="p-6 sm:p-8 bg-white border-4 border-black"
                                             style={{
                                                 borderRadius: `${200 + Math.random() * 50}px ${10 + Math.random() * 15}px ${180 + Math.random() * 50}px ${10 + Math.random() * 15}px / ${10 + Math.random() * 15}px ${220 + Math.random() * 50}px ${10 + Math.random() * 15}px ${200 + Math.random() * 50}px`,
@@ -178,11 +178,11 @@ const AchievementsTimeline = () => {
                                                     {achievement.description}
                                                 </p>
                                             )}
-                                        </motion.div>
+                                        </Motion.div>
                                     </div>
 
                                     {/* Node/Blob - Hand-drawn star/ink blob */}
-                                    <motion.div 
+                                    <Motion.div
                                         className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 z-20"
                                         initial={{ scale: 0, rotate: 0 }}
                                         whileInView={{ 
@@ -226,14 +226,14 @@ const AchievementsTimeline = () => {
                                                 <circle cx="25" cy="25" r="5" fill="#FFFFFF" />
                                             </svg>
                                         )}
-                                    </motion.div>
-                                </motion.div>
+                                    </Motion.div>
+                                </Motion.div>
                             );
                         })}
                     </div>
 
                     {/* Decorative doodles */}
-                    <motion.div
+                    <Motion.div
                         className="absolute top-10 right-0 hidden lg:block pointer-events-none"
                         initial={{ opacity: 0, rotate: 0 }}
                         whileInView={{ opacity: 0.3, rotate: 15 }}
@@ -249,9 +249,9 @@ const AchievementsTimeline = () => {
                             />
                             <circle cx="40" cy="40" r="25" stroke="#000000" strokeWidth="3" fill="none" strokeDasharray="5,5"/>
                         </svg>
-                    </motion.div>
+                    </Motion.div>
 
-                    <motion.div
+                    <Motion.div
                         className="absolute bottom-20 left-0 hidden lg:block pointer-events-none"
                         initial={{ opacity: 0, scale: 0 }}
                         whileInView={{ opacity: 0.3, scale: 1 }}
@@ -266,8 +266,8 @@ const AchievementsTimeline = () => {
                                 fill="none"
                             />
                         </svg>
-                    </motion.div>
-                </motion.div>
+                    </Motion.div>
+                </Motion.div>
             )}
         </div>
     );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { motion } from 'motion/react';
-import axiosClient from "../../api/axiosClient";
+import { motion as Motion } from 'motion/react';
+import portfolioClient from "../../api/portfolioClient";
 import TextType from "../TextType";
 
 function FlipCard({ name, type }) {
@@ -29,7 +29,7 @@ function FlipCard({ name, type }) {
   };
 
   return (
-    <motion.div
+    <Motion.div
       className="w-full h-24 md:h-32 cursor-pointer"
       style={{ perspective: 1000 }}
       onClick={() => setIsFlipped(!isFlipped)}
@@ -37,7 +37,7 @@ function FlipCard({ name, type }) {
       initial="initial"
       whileHover="hover"
     >
-      <motion.div
+      <Motion.div
         className="relative w-full h-full duration-500"
         style={{ transformStyle: "preserve-3d" }}
         variants={cardVariants}
@@ -45,7 +45,7 @@ function FlipCard({ name, type }) {
         transition={{ duration: 0.6, ease: "easeInOut" }}
       >
         {/* FRONT SIDE */}
-        <motion.div
+        <Motion.div
           initial={{ scale: 0 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -53,10 +53,10 @@ function FlipCard({ name, type }) {
           style={{ backfaceVisibility: 'hidden' }}
           className='filter-sketchy-paper absolute inset-0 rounded p-4 border-3 bg-white flex items-center justify-center text-center font-bold text-xl'>
           {name}
-        </motion.div>
+        </Motion.div>
 
         {/* BACK SIDE */}
-        <motion.div
+        <Motion.div
           initial={{ scale: 0 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -64,9 +64,9 @@ function FlipCard({ name, type }) {
           style={{ backfaceVisibility: 'hidden', rotateY: 180 }}
           className='filter-sketchy-paper absolute inset-0 rounded p-4 border-3 bg-gray-500 flex items-center justify-center text-center font-bold text-xl text-white'>
           {type}
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </Motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 }
 
@@ -81,7 +81,7 @@ const TechStack = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await axiosClient.get('/api/v1/tech-stack');
+        const data = await portfolioClient.get('/api/v1/tech-stack');
         if (isMounted) {
           setTechList(Array.isArray(data) ? data : []);
         }
@@ -104,7 +104,7 @@ const TechStack = () => {
   }, []);
 
   return (
-    <motion.div className='m-0 p-0 min-h-[80vh] w-full filter-sketchy-light bg-white border-t-8 border-l-8 border-r-8 flex flex-col items-center justify-start md:justify-center relative'>
+    <Motion.div className='m-0 p-0 min-h-[80vh] w-full filter-sketchy-light bg-white border-t-8 border-l-8 border-r-8 flex flex-col items-center justify-start md:justify-center relative'>
       {/* Mobile title — in normal flow at top */}
       <div className="block md:hidden flex items-center pt-8 pb-4">
         <TextType className='text-4xl underline font-bold text-white [text-stroke:2px_black] [-webkit-text-stroke:2px_black]' text={'Tech'} cursorCharacter='' initialDelay={700} />
@@ -144,7 +144,7 @@ const TechStack = () => {
           ))}
         </div>
       )}
-    </motion.div>
+    </Motion.div>
   );
 };
 

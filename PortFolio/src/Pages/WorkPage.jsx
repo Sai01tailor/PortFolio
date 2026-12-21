@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import axiosClient from '../api/axiosClient';
+import { motion as Motion } from 'motion/react';
+import portfolioClient from '../api/portfolioClient';
 import WorkHeader from '../Components/WorkPage/WorkHeader';
 import Grid from '../Components/WorkPage/Grid';
 import Footer from '../Components/Footer';
@@ -16,7 +16,7 @@ const WorkPage = () => {
             try {
                 setLoading(true);
                 setError(null);
-                const data = await axiosClient.get('/api/v1/projects');
+                const data = await portfolioClient.get('/api/v1/projects');
                 if (isMounted) {
                     setProjects(Array.isArray(data) ? data : []);
                 }
@@ -39,7 +39,7 @@ const WorkPage = () => {
     }, []);
 
     return (
-        <motion.div 
+        <Motion.div
             className='min-h-screen w-full filter-sketchy-light bg-white border-8 pt-24 relative'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -104,7 +104,7 @@ const WorkPage = () => {
 
             {/* Footer */}
             <Footer />
-        </motion.div>
+        </Motion.div>
     );
 };
 

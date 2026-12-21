@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { motion } from 'motion/react';
-import axiosClient from "../../api/axiosClient";
+import { motion as Motion } from 'motion/react';
+import portfolioClient from "../../api/portfolioClient";
 import TextType from "../TextType";
 import { Link } from "react-router-dom";
 
@@ -23,7 +23,7 @@ const ProjectItem = ({ name, link, image, description }) => {
     };
     
     return (
-        <motion.div
+        <Motion.div
             initial={{ y: -10, opacity: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -32,7 +32,7 @@ const ProjectItem = ({ name, link, image, description }) => {
             whileHover="hover"
             className='filter-sketchy-paper rounded p-4 border-3 bg-white cursor-pointer w-full'
         >
-            <img src={image} alt={name} className="h-[150px] sm:h-[180px] md:h-[200px] w-full rounded object-cover mb-3"/>
+            <img src={image} alt={name} className="h-[150px] sm:h-[180px] md:h-[200px] w-full rounded object-contain mb-3"/>
             <h1 className="font-bold underline text-lg sm:text-xl md:text-2xl mb-2">{name}</h1>
             <p className="text-sm sm:text-base mb-3">{description}</p>
             {link?.startsWith('http') ? (
@@ -48,7 +48,7 @@ const ProjectItem = ({ name, link, image, description }) => {
                     </button>
                 </Link>
             )}
-        </motion.div>
+        </Motion.div>
     );
 };
 
@@ -63,7 +63,7 @@ const Project = () => {
             try {
                 setLoading(true);
                 setError(null);
-                const data = await axiosClient.get('/api/v1/projects/featured');
+                const data = await portfolioClient.get('/api/v1/projects/featured');
                 if (isMounted) {
                     setFeaturedProjects(Array.isArray(data) ? data : []);
                 }
@@ -86,7 +86,7 @@ const Project = () => {
     }, []);
 
     return (       
-        <motion.div className='m-0 p-0 min-h-screen w-full filter-sketchy-light bg-white border-8 flex flex-col items-center justify-center py-12 px-4 sm:px-6 relative'>
+        <Motion.div className='m-0 p-0 min-h-screen w-full filter-sketchy-light bg-white border-8 flex flex-col items-center justify-center py-12 px-4 sm:px-6 relative'>
             {/* Random Doodle 1 - Top Left */}
             <div className="absolute top-12 left-16 w-16 h-16 hidden lg:block pointer-events-none" style={{ opacity: 0.25 }}>
                 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
@@ -184,7 +184,7 @@ const Project = () => {
             <Link to='/works' className="mt-8 text-base sm:text-lg md:text-xl font-bold hover:underline border-2 border-black px-4 sm:px-6 py-2 sm:py-3 bg-white" style={{ borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px' }}>
                 See More ----&gt;
             </Link>
-        </motion.div>
+        </Motion.div>
     );
 };
 

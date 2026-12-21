@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import axiosClient from '../../api/axiosClient';
+import { motion as Motion } from 'motion/react';
+import portfolioClient from '../../api/portfolioClient';
 
 const SkillsSection = () => {
     const [skillClusters, setSkillClusters] = useState([]);
@@ -13,7 +13,7 @@ const SkillsSection = () => {
             try {
                 setLoading(true);
                 setError(null);
-                const data = await axiosClient.get('/api/v1/skills');
+                const data = await portfolioClient.get('/api/v1/skills');
                 if (isMounted) {
                     setSkillClusters(Array.isArray(data) ? data : []);
                 }
@@ -53,7 +53,7 @@ const SkillsSection = () => {
     return (
         <div className="w-full px-6 sm:px-12 md:px-20 py-12 md:py-16">
             {/* Section Title */}
-            <motion.h2 
+            <Motion.h2
                 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-12 sm:mb-16 text-center"
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -61,7 +61,7 @@ const SkillsSection = () => {
                 transition={{ duration: 0.6 }}
             >
                 SKILLS
-            </motion.h2>
+            </Motion.h2>
 
             {loading ? (
                 <div className="py-20 text-center">
@@ -136,7 +136,7 @@ const SkillsSection = () => {
                             }
 
                             return (
-                                <motion.div
+                                <Motion.div
                                     key={clusterIndex}
                                     className="absolute"
                                     style={desktopStyle}
@@ -150,7 +150,7 @@ const SkillsSection = () => {
                                         stiffness: 200
                                     }}
                                 >
-                                    <motion.div
+                                    <Motion.div
                                         className="p-6 sm:p-8 bg-white border-4 border-black cursor-pointer"
                                         style={{
                                             borderRadius: '255px 15px 225px 15px / 15px 225px 15px 255px',
@@ -172,7 +172,7 @@ const SkillsSection = () => {
                                         {/* Skills List */}
                                         <ul className="space-y-1.5">
                                             {(cluster.skills || []).map((skill, skillIndex) => (
-                                                <motion.li
+                                                <Motion.li
                                                     key={skillIndex}
                                                     className="text-lg sm:text-xl font-bold flex items-center"
                                                     initial={{ opacity: 0, x: -10 }}
@@ -185,7 +185,7 @@ const SkillsSection = () => {
                                                 >
                                                     <span className="mr-2 text-2xl">•</span>
                                                     {skill}
-                                                </motion.li>
+                                                </Motion.li>
                                             ))}
                                         </ul>
 
@@ -196,13 +196,13 @@ const SkillsSection = () => {
                                                 <circle cx="10" cy="10" r="3" fill="#000000"/>
                                             </svg>
                                         </div>
-                                    </motion.div>
-                                </motion.div>
+                                    </Motion.div>
+                                </Motion.div>
                             );
                         })}
 
                         {/* Balanced scattered decorative doodles */}
-                        <motion.div
+                        <Motion.div
                             className="absolute pointer-events-none"
                             style={{ top: '48%', left: '8%' }}
                             initial={{ opacity: 0, rotate: 0 }}
@@ -218,9 +218,9 @@ const SkillsSection = () => {
                                     strokeLinecap="round"
                                 />
                             </svg>
-                        </motion.div>
+                        </Motion.div>
 
-                        <motion.div
+                        <Motion.div
                             className="absolute pointer-events-none"
                             style={{ top: '48%', right: '8%' }}
                             initial={{ opacity: 0, scale: 0 }}
@@ -239,7 +239,7 @@ const SkillsSection = () => {
                                     strokeDasharray="3,3"
                                 />
                             </svg>
-                        </motion.div>
+                        </Motion.div>
                     </div>
 
                     {/* ========================================================================= */}
@@ -250,7 +250,7 @@ const SkillsSection = () => {
                             {skillClusters.map((cluster, index) => {
                                 const mobileRotation = index === 0 ? -2 : index === 1 ? 1.5 : -1.5;
                                 return (
-                                    <motion.div
+                                    <Motion.div
                                         key={index}
                                         className="relative w-full max-w-[280px]"
                                         initial={{ opacity: 0, y: 30 }}
@@ -298,7 +298,7 @@ const SkillsSection = () => {
                                                 </svg>
                                             </div>
                                         </div>
-                                    </motion.div>
+                                    </Motion.div>
                                 );
                             })}
                         </div>

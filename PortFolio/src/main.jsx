@@ -3,11 +3,17 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './sketchy-filters.css'
 import App from './App.jsx'
-import {BrowserRouter} from 'react-router-dom'
+import { initializePortfolio } from './api/portfolioClient'
+import { BrowserRouter } from 'react-router-dom'
+import { MotionConfig } from 'motion/react'
+
+initializePortfolio()
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-  <BrowserRouter>
-    <App />
+    <BrowserRouter>
+      <MotionConfig reducedMotion="user">
+        <App />
+      </MotionConfig>
     </BrowserRouter>
   </StrictMode>,
 )

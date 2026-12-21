@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion as Motion } from 'motion/react';
 import Viewer from '../Viewer';
 
 const WorkItem = ({ name, imageSrc, description, content, links }) => {
@@ -24,7 +24,7 @@ const WorkItem = ({ name, imageSrc, description, content, links }) => {
 
     return (
         <>
-            <motion.div
+            <Motion.div
                 className='relative w-full h-full bg-white border-4 border-black p-4 cursor-pointer overflow-hidden'
                 style={{
                     borderRadius: '255px 15px 225px 15px / 15px 225px 15px 255px',
@@ -55,7 +55,7 @@ const WorkItem = ({ name, imageSrc, description, content, links }) => {
                     <img
                         src={imageSrc}
                         alt={name}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                     />
                 </div>
 
@@ -72,7 +72,7 @@ const WorkItem = ({ name, imageSrc, description, content, links }) => {
                 )}
 
                 {/* View Details Button */}
-                <motion.button
+                <Motion.button
                     className="w-full mt-2 px-4 py-2 bg-black text-white font-bold border-2 border-black hover:bg-white hover:text-black transition-colors"
                     style={{
                         borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px'
@@ -84,7 +84,7 @@ const WorkItem = ({ name, imageSrc, description, content, links }) => {
                     }}
                 >
                     VIEW DETAILS →
-                </motion.button>
+                </Motion.button>
 
                 {/* Corner Doodle */}
                 <div className="absolute -top-2 -right-2 w-8 h-8 hidden sm:block" style={{ opacity: 0.4 }}>
@@ -119,7 +119,7 @@ const WorkItem = ({ name, imageSrc, description, content, links }) => {
                         />
                     </svg>
                 </div>
-            </motion.div>
+            </Motion.div>
 
             {/* Viewer Modal */}
             <Viewer

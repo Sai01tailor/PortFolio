@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion as Motion } from 'motion/react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp, FaGlobe } from 'react-icons/fa';
 import { SiCodeforces, SiLeetcode } from 'react-icons/si';
-import axiosClient from '../api/axiosClient';
+import portfolioClient from '../api/portfolioClient';
 
 const getSocialIcon = (name = '') => {
     const lower = name.toLowerCase();
@@ -25,7 +25,7 @@ const Footer = () => {
         let isMounted = true;
         const fetchSocials = async () => {
             try {
-                const data = await axiosClient.get('/api/v1/socials');
+                const data = await portfolioClient.get('/api/v1/socials');
                 if (isMounted && Array.isArray(data)) {
                     setLinks(data.map((item) => ({
                         name: item.name || item.label?.replace(/^\d+\.\s*/, '') || item.id,
@@ -33,13 +33,13 @@ const Footer = () => {
                         icon: getSocialIcon(item.name || item.label || item.id),
                     })));
                 }
-            } catch (err) {
+            } catch {
                 // Fallback default links on network error
                 if (isMounted) {
                     setLinks([
                         { name: 'Email', href: 'mailto:tailorsai123@gmail.com', icon: <FaEnvelope className="text-2xl" /> },
                         { name: 'GitHub', href: 'https://github.com/Sai01tailor', icon: <FaGithub className="text-2xl" /> },
-                        { name: 'LinkedIn', href: 'https://linkedin.com/in/sai-tailor', icon: <FaLinkedin className="text-2xl" /> },
+                        { name: 'LinkedIn', href: 'https://www.linkedin.com/in/sai-tailor-764b8231a/', icon: <FaLinkedin className="text-2xl" /> },
                         { name: 'Codeforces', href: 'https://codeforces.com/profile/Sai01tailor', icon: <SiCodeforces className="text-2xl" /> },
                     ]);
                 }
@@ -149,7 +149,7 @@ const Footer = () => {
                 {/* Link Grid */}
                 <div className="flex flex-wrap justify-center gap-6 md:gap-8 mb-16 max-w-4xl mx-auto">
                     {links.map((link, index) => (
-                        <motion.a
+                        <Motion.a
                             key={index}
                             href={link.href}
                             target="_blank"
@@ -164,7 +164,7 @@ const Footer = () => {
                         >
                             {link.icon}
                             <span>{link.name}</span>
-                        </motion.a>
+                        </Motion.a>
                     ))}
                 </div>
 
@@ -175,7 +175,7 @@ const Footer = () => {
             </div>
 
             {/* Scroll to Top Button */}
-            <motion.button
+            <Motion.button
                 onClick={scrollToTop}
                 variants={arrowVariants}
                 initial="initial"
@@ -187,7 +187,7 @@ const Footer = () => {
                 aria-label="Scroll to top"
             >
                 <FaArrowUp className="text-2xl" />
-            </motion.button>
+            </Motion.button>
         </footer>
     );
 };

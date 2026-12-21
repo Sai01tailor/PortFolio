@@ -42,3 +42,6 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+# Keep environment variants private; publish only safe examples.
+.env.*
+!.env.example

@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion as Motion } from 'motion/react';
 import ContactHeader from '../Components/ContactPage/ContactHeader';
 import ContactForm from '../Components/ContactPage/ContactForm';
 import StickyLinks from '../Components/ContactPage/StickyLinks';
@@ -6,11 +6,11 @@ import Footer from '../Components/Footer';
 
 const Contact = () => {
   return (<>
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
-      className="min-h-screen w-full filter-sketchy-light bg-white border-8 border-black flex flex-col"
+      className="min-h-screen w-full filter-sketchy-light bg-white border-8 border-black flex flex-col pt-20"
     >
       {/* Page Header — centered at top */}
       <div className="flex justify-center px-4 pt-8 pb-4 border-b-8 border-black">
@@ -59,7 +59,7 @@ const Contact = () => {
             </svg>
 
             {/* Availability badge */}
-            <motion.div
+            <Motion.div
               initial={{ rotate: -1 }}
               animate={{ rotate: [-1, 1, -1] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
@@ -69,13 +69,13 @@ const Contact = () => {
               }}
             >
               ✦ Open to work
-            </motion.div>
+            </Motion.div>
           </div>
         </aside>
       </div>
 
 
-    </motion.div>
+    </Motion.div>
     <Footer /></>
   );
 };

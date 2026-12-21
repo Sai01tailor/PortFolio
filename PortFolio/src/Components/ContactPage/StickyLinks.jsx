@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import axiosClient from '../../api/axiosClient';
+import { motion as Motion } from 'motion/react';
+import portfolioClient from '../../api/portfolioClient';
 
 const StickyLinks = () => {
   const [links, setLinks] = useState([]);
@@ -13,7 +13,7 @@ const StickyLinks = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await axiosClient.get('/api/v1/socials');
+        const data = await portfolioClient.get('/api/v1/socials');
         if (isMounted) {
           setLinks(Array.isArray(data) ? data : []);
         }
@@ -37,7 +37,7 @@ const StickyLinks = () => {
 
   return (
     /* Outer tilt — the whole sticky note is rotated slightly */
-    <motion.div
+    <Motion.div
       initial={{ rotate: -2, opacity: 0, y: 20 }}
       whileInView={{ rotate: -2, opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
@@ -68,7 +68,7 @@ const StickyLinks = () => {
         <ul className="flex flex-col gap-4 list-none m-0 p-0">
           {links.map(({ id, label, href, hoverRotate, hoverScale }, idx) => (
             <li key={id || idx}>
-              <motion.a
+              <Motion.a
                 href={href}
                 target={id !== 'email' ? '_blank' : undefined}
                 rel={id !== 'email' ? 'noopener noreferrer' : undefined}
@@ -88,7 +88,7 @@ const StickyLinks = () => {
                 }}
               >
                 {label}
-              </motion.a>
+              </Motion.a>
             </li>
           ))}
         </ul>
@@ -109,7 +109,7 @@ const StickyLinks = () => {
           strokeLinejoin="round"
         />
       </svg>
-    </motion.div>
+    </Motion.div>
   );
 };
 

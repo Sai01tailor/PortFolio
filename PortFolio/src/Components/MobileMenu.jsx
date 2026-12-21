@@ -1,10 +1,6 @@
-import React, { useState } from "react"
+import React, { useState, useEffect, useRef } from "react"
 import {
-  motion,
-  useMotionValue,
-  useTransform,
-  useMotionTemplate,
-  useSpring,
+  motion as Motion,
   AnimatePresence,
 } from "motion/react"
 import { Link } from "react-router-dom"
@@ -40,7 +36,7 @@ const MenuItem = ({ title, path, onClose }) => {
   const [hovered, setHovered] = useState(false)
 
   return (
-    <motion.div
+    <Motion.div
       variants={itemVariants}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -55,7 +51,7 @@ const MenuItem = ({ title, path, onClose }) => {
         onClick={onClose}
         className="w-full h-full flex items-center justify-center px-4"
       >
-        <motion.h2
+        <Motion.h2
           // clamp font size: large enough to be bold, small enough to never overflow
           className="font-black uppercase tracking-tight text-center"
           style={{ fontSize: "clamp(1.8rem, 8vw, 4rem)", lineHeight: 1.1 }}
@@ -63,15 +59,15 @@ const MenuItem = ({ title, path, onClose }) => {
           transition={{ duration: 0.25 }}
         >
           {title}
-        </motion.h2>
+        </Motion.h2>
       </Link>
-    </motion.div>
+    </Motion.div>
   )
 }
 
 // ─── Backdrop (dark overlay behind panel) ─────────────────────────────────────
 const Backdrop = ({ onClick }) => (
-  <motion.div
+  <Motion.div
     className="fixed inset-0 bg-black/40 z-[99989]"
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
@@ -84,7 +80,36 @@ const Backdrop = ({ onClick }) => (
 // ─── Main mobile menu ─────────────────────────────────────────────────────────
 const MobileMenu = () => {
   const { menuStatus, setMenuStatus } = useMenu()
+  const panelRef = useRef(null)
   const close = () => setMenuStatus(false)
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 768px)')
+    const closeOnDesktop = () => { if (desktop.matches) setMenuStatus(false) }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [setMenuStatus])
+  useEffect(() => {
+    if (!menuStatus) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const frame = requestAnimationFrame(() => panelRef.current?.querySelector('a')?.focus())
+    const onKeyDown = event => {
+      if (event.key === 'Escape') setMenuStatus(false)
+      if (event.key !== 'Tab') return
+      const links = [...panelRef.current.querySelectorAll('a[href]')]
+      const first = links[0]
+      const last = links[links.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      document.querySelector('[data-menu-toggle]')?.focus()
+    }
+  }, [menuStatus, setMenuStatus])
 
   if (typeof document === "undefined") return null
 
@@ -96,7 +121,13 @@ const MobileMenu = () => {
       </AnimatePresence>
 
       {/* Sliding full-screen panel */}
-      <motion.div
+      <Motion.div
+        id="mobile-navigation"
+        ref={panelRef}
+        inert={!menuStatus}
+        aria-hidden={!menuStatus}
+        role="navigation"
+        aria-label="Mobile navigation"
         className="fixed inset-0 z-[99990] bg-[#f0ece4] text-[#1a1a1a] flex flex-col overflow-hidden"
         variants={panelVariants}
         initial="closed"
@@ -107,7 +138,7 @@ const MobileMenu = () => {
         {/* Close button — top right */}
         {/* <div className="flex items-center justify-between px-6 py-5 flex-shrink-0 border-b-2 border-black/10">
           
-          <motion.button
+          <Motion.button
             onClick={close}
             className="w-11 h-11 border-2 border-black rounded-full flex items-center justify-center font-bold text-xl cursor-pointer bg-white"
             style={{ boxShadow: "3px 3px 0px 0px #000" }}
@@ -115,11 +146,11 @@ const MobileMenu = () => {
             aria-label="Close menu"
           >
             ×
-          </motion.button>
+          </Motion.button>
         </div> */}
 
         {/* Nav items — fill remaining height, no scroll needed */}
-        <motion.div
+        <Motion.div
           className="flex flex-col flex-1 overflow-hidden"
           variants={containerVariants}
           initial="closed"
@@ -128,13 +159,13 @@ const MobileMenu = () => {
           {menuItems.map((item) => (
             <MenuItem key={item.id} title={item.title} path={item.path} onClose={close} />
           ))}
-        </motion.div>
+        </Motion.div>
 
         {/* Footer hint */}
         <p className="text-center text-xs text-black/30 pb-4 flex-shrink-0 font-semibold tracking-widest uppercase">
-          Swipe right or tap × to close
+          Press Escape or tap × to close
         </p>
-      </motion.div>
+      </Motion.div>
     </>,
     document.body
   )

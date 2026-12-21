@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from 'motion/react';
+import { motion as Motion, AnimatePresence } from 'motion/react';
 
 const Viewer = ({ isOpen, onClose, name, content, links }) => {
     const hoverVariants = {
@@ -103,7 +103,7 @@ const Viewer = ({ isOpen, onClose, name, content, links }) => {
     return createPortal(
         <AnimatePresence>
             {isOpen && (
-                <motion.div
+                <Motion.div
                     className="fixed inset-0 z-[99999] w-screen h-screen bg-white overflow-y-auto border-4 sm:border-8 border-black filter-sketchy-light"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -111,7 +111,7 @@ const Viewer = ({ isOpen, onClose, name, content, links }) => {
                     transition={{ duration: 0.3, ease: "easeOut" }}
                 >
                     {/* Fixed Close Button */}
-                    <motion.button
+                    <Motion.button
                         className="fixed top-4 right-4 sm:top-6 sm:right-6 w-12 h-12 bg-black text-white text-2xl font-bold border-2 border-black flex items-center justify-center z-50 hover:bg-white hover:text-black transition-colors cursor-pointer"
                         style={{
                             borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px',
@@ -124,7 +124,7 @@ const Viewer = ({ isOpen, onClose, name, content, links }) => {
                         aria-label="Close modal"
                     >
                         ×
-                    </motion.button>
+                    </Motion.button>
 
                     {/* Corner Doodles */}
                     <div className="fixed top-6 left-6 w-12 h-12 hidden md:block pointer-events-none opacity-30">
@@ -183,71 +183,26 @@ const Viewer = ({ isOpen, onClose, name, content, links }) => {
                             {content && content.map((item) => renderContent(item))}
                         </div>
 
-                        {/* Links Section */}
-                        {links && Object.keys(links).length > 0 && (
+                        {/* Only render destinations that have actually been supplied. */}
+                        {links && Object.values(links).some(Boolean) && (
                             <div className="mt-12 pt-8 border-t-4 border-black border-dashed">
-                                <h3 className="text-2xl sm:text-3xl font-black mb-6 text-center">
-                                    VIEW MORE
-                                </h3>
+                                <h3 className="text-2xl sm:text-3xl font-black mb-6 text-center">VIEW MORE</h3>
                                 <div className="flex flex-wrap gap-4 justify-center">
-                                    {links.source && (
-                                        <motion.a
-                                            href={links.source}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                    {Object.entries(links).filter(([, href]) => href).map(([kind, href]) => (
+                                        <Motion.a key={kind} href={href} target="_blank" rel="noopener noreferrer"
                                             className="px-6 py-3 bg-white border-4 border-black font-bold text-lg hover:bg-black hover:text-white transition-colors cursor-pointer"
-                                            style={{
-                                                borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px',
-                                                boxShadow: '4px 4px 0px 0px #000000'
-                                            }}
-                                            variants={hoverVariants}
-                                            initial="initial"
-                                            whileHover="hover"
-                                        >
-                                            📂 Source
-                                        </motion.a>
-                                    )}
-                                    {links.live && (
-                                        <motion.a
-                                            href={links.live}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="px-6 py-3 bg-white border-4 border-black font-bold text-lg hover:bg-black hover:text-white transition-colors cursor-pointer"
-                                            style={{
-                                                borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px',
-                                                boxShadow: '4px 4px 0px 0px #000000'
-                                            }}
-                                            variants={hoverVariants}
-                                            initial="initial"
-                                            whileHover="hover"
-                                        >
-                                            🚀 Live
-                                        </motion.a>
-                                    )}
-                                    {links.certificate && (
-                                        <motion.a
-                                            href={links.certificate}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="px-6 py-3 bg-white border-4 border-black font-bold text-lg hover:bg-black hover:text-white transition-colors cursor-pointer"
-                                            style={{
-                                                borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px',
-                                                boxShadow: '4px 4px 0px 0px #000000'
-                                            }}
-                                            variants={hoverVariants}
-                                            initial="initial"
-                                            whileHover="hover"
-                                        >
-                                            🏆 Certificate
-                                        </motion.a>
-                                    )}
+                                            style={{ borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px', boxShadow: '4px 4px 0px 0px #000000' }}
+                                            variants={hoverVariants} initial="initial" whileHover="hover">
+                                            {{ source: 'Source', live: 'Live', certificate: 'Certificate', codeforces: 'Codeforces', leetcode: 'LeetCode' }[kind] || kind}
+                                        </Motion.a>
+                                    ))}
                                 </div>
                             </div>
                         )}
 
                         {/* Back / Close button at bottom */}
                         <div className="mt-12 text-center">
-                            <motion.button
+                            <Motion.button
                                 onClick={onClose}
                                 className="px-8 py-3 bg-black text-white font-bold text-lg border-2 border-black hover:bg-white hover:text-black transition-colors cursor-pointer"
                                 style={{
@@ -259,10 +214,10 @@ const Viewer = ({ isOpen, onClose, name, content, links }) => {
                                 whileHover="hover"
                             >
                                 ← BACK TO PROJECTS
-                            </motion.button>
+                            </Motion.button>
                         </div>
                     </div>
-                </motion.div>
+                </Motion.div>
             )}
         </AnimatePresence>,
         document.body

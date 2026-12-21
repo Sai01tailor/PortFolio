@@ -1,0 +1,492 @@
+{
+  "projects": [
+    {
+      "name": "BidKar.in",
+      "imageSrc": "/images/bidkar-favicon.png",
+      "image": "/images/bidkar-favicon.png",
+      "link": "https://bidkar.in",
+      "description": "Real-time auction platform with automated settlements and WebSockets for live bidding experience.",
+      "isFeatured": true,
+      "order": 1,
+      "content": [
+        {
+          "id": 1,
+          "type": "heading",
+          "text": "Project Overview"
+        },
+        {
+          "id": 2,
+          "type": "para",
+          "text": "BidKar.in is a full-stack real-time auction platform that enables users to create, participate in, and manage live auctions with instant bid updates and automated payment processing."
+        },
+        {
+          "id": 4,
+          "type": "heading",
+          "text": "Key Features"
+        },
+        {
+          "id": 5,
+          "type": "para",
+          "text": "• Real-time bidding with WebSocket integration\n• Automated payment settlements via Stripe\n• User authentication and authorization\n• Admin panel for auction management\n• Email notifications for bid updates\n• Responsive design for mobile and desktop"
+        },
+        {
+          "id": 6,
+          "type": "heading",
+          "text": "Tech Stack"
+        },
+        {
+          "id": 7,
+          "type": "para",
+          "text": "Frontend: React.js, Tailwind CSS, Socket.io-client\nBackend: Node.js, Express.js, Socket.io\nDatabase: MongoDB with Mongoose\nPayment: Stripe API\nDeployment: Vercel (Frontend), Railway (Backend)"
+        },
+        {
+          "id": 8,
+          "type": "heading",
+          "text": "Challenges & Solutions"
+        },
+        {
+          "id": 9,
+          "type": "para",
+          "text": "Challenge: Managing concurrent bids and preventing race conditions.\nSolution: Implemented optimistic locking with MongoDB and server-side bid validation."
+        }
+      ],
+      "links": {
+        "source": "https://github.com/Sai01tailor/Auction-it-all",
+        "live": "https://bidkar.in",
+        "certificate": null
+      }
+    },
+    {
+      "name": "SpikeSense",
+      "imageSrc": "/images/github-avatar.png",
+      "image": "/images/github-avatar.png",
+      "link": "https://github.com/Sai01tailor/SpikeSense",
+      "description": "Real-time Valorant win probability engine using a dual-stage ML pipeline with computer vision.",
+      "isFeatured": true,
+      "order": 2,
+      "content": [
+        {
+          "id": 1,
+          "type": "heading",
+          "text": "Project Overview"
+        },
+        {
+          "id": 2,
+          "type": "para",
+          "text": "SpikeSense is an AI-powered win probability predictor for Valorant that analyzes live gameplay using computer vision and machine learning to provide real-time win percentages."
+        },
+        {
+          "id": 4,
+          "type": "heading",
+          "text": "Key Features"
+        },
+        {
+          "id": 5,
+          "type": "para",
+          "text": "• Real-time gameplay frame analysis using OpenCV\n• Dual-stage ML pipeline (feature extraction + prediction)\n• Agent composition analysis\n• Economy tracking and spike plant detection\n• Round-by-round probability updates\n• Live streaming overlay integration"
+        },
+        {
+          "id": 6,
+          "type": "heading",
+          "text": "Tech Stack"
+        },
+        {
+          "id": 7,
+          "type": "para",
+          "text": "Computer Vision: OpenCV, PIL\nMachine Learning: TensorFlow, Scikit-learn\nBackend: Python, Flask\nFrontend: React.js, WebSockets\nData Collection: Riot Games API"
+        },
+        {
+          "id": 8,
+          "type": "heading",
+          "text": "Model Architecture"
+        },
+        {
+          "id": 9,
+          "type": "para",
+          "text": "Stage 1: CNN-based feature extraction from gameplay frames\nStage 2: XGBoost classifier for win probability prediction\nTraining Data: 10,000+ professional match rounds\nAccuracy: 78% prediction accuracy on test set"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/Sai01tailor/SpikeSense",
+        "live": null,
+        "certificate": null
+      }
+    },
+    {
+      "name": "KisaanLink",
+      "imageSrc": "/images/kisaanlink-concept.png",
+      "image": "/images/kisaanlink-concept.png",
+      "link": "https://github.com/Sai01tailor/kissanlink-biothon",
+      "description": "WhatsApp-based marketplace connecting farmers to equipment rentals. Biothon 2026 Finalist.",
+      "isFeatured": true,
+      "order": 3,
+      "content": [
+        {
+          "id": 1,
+          "type": "heading",
+          "text": "Project Overview"
+        },
+        {
+          "id": 2,
+          "type": "para",
+          "text": "KisaanLink is a WhatsApp-integrated platform that connects farmers with agricultural equipment rentals, eliminating language barriers and providing access to modern farming tools."
+        },
+        {
+          "id": 4,
+          "type": "heading",
+          "text": "Achievement"
+        },
+        {
+          "id": 5,
+          "type": "para",
+          "text": "🏆 Finalist at Biothon 2026 - National Level Hackathon\nCompeted against 500+ teams from across India\nPresented solution to industry experts and venture capitalists"
+        },
+        {
+          "id": 6,
+          "type": "heading",
+          "text": "Key Features"
+        },
+        {
+          "id": 7,
+          "type": "para",
+          "text": "• WhatsApp Bot integration for easy accessibility\n• Multi-lingual support (Hindi, English, Gujarati)\n• Equipment listing and search functionality\n• Location-based rental recommendations\n• Payment integration with UPI\n• Rental agreement management"
+        },
+        {
+          "id": 8,
+          "type": "heading",
+          "text": "Tech Stack"
+        },
+        {
+          "id": 9,
+          "type": "para",
+          "text": "Bot Framework: Twilio WhatsApp API\nBackend: Node.js, Express.js\nDatabase: MongoDB\nPayment: Razorpay UPI\nNLP: Google Translate API\nHosting: AWS EC2"
+        },
+        {
+          "id": 10,
+          "type": "heading",
+          "text": "Impact"
+        },
+        {
+          "id": 11,
+          "type": "para",
+          "text": "Target Users: 10,000+ farmers in rural Gujarat\nCost Reduction: 40% lower equipment costs through sharing\nAccessibility: No smartphone app needed, works on basic phones"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/Sai01tailor/kissanlink-biothon",
+        "live": null,
+        "certificate": null
+      }
+    },
+    {
+      "name": "Portfolio Website",
+      "imageSrc": "/images/portfolio-concept.png",
+      "image": "/images/portfolio-concept.png",
+      "link": "https://github.com/Sai01tailor/portfolio",
+      "description": "Brutalist hand-drawn sketchbook aesthetic portfolio built with React and Framer Motion.",
+      "isFeatured": false,
+      "order": 5,
+      "content": [
+        {
+          "id": 1,
+          "type": "heading",
+          "text": "Project Overview"
+        },
+        {
+          "id": 2,
+          "type": "para",
+          "text": "A unique portfolio website featuring brutalist design principles combined with hand-drawn, sketchbook-style aesthetics. Built to stand out from conventional corporate portfolio designs."
+        },
+        {
+          "id": 3,
+          "type": "heading",
+          "text": "Design Philosophy"
+        },
+        {
+          "id": 4,
+          "type": "para",
+          "text": "Brutalism meets hand-drawn art: uneven borders, thick black outlines, sketchy SVG filters, chaotic hover animations, and torn paper effects create a memorable visual experience."
+        },
+        {
+          "id": 5,
+          "type": "heading",
+          "text": "Key Features"
+        },
+        {
+          "id": 6,
+          "type": "para",
+          "text": "• Custom sketchy SVG filters for hand-drawn effect\n• Framer Motion animations throughout\n• Fully responsive design\n• 3D room corner hero section\n• Interactive flip cards for tech stack\n• Achievements timeline with hand-drawn elements\n• Modal viewer for detailed project descriptions"
+        },
+        {
+          "id": 7,
+          "type": "heading",
+          "text": "Tech Stack"
+        },
+        {
+          "id": 8,
+          "type": "para",
+          "text": "Framework: React.js with Vite\nStyling: Tailwind CSS with custom utilities\nAnimations: Framer Motion\nRouting: React Router\nIcons: Custom SVG illustrations\nDeployment: Vercel"
+        },
+        {
+          "id": 9,
+          "type": "heading",
+          "text": "Technical Highlights"
+        },
+        {
+          "id": 10,
+          "type": "para",
+          "text": "• Custom border-radius values for uneven edges\n• Global SVG filter system for consistent aesthetic\n• Optimized animation performance\n• Modular component architecture\n• Accessible keyboard navigation"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/Sai01tailor/portfolio",
+        "live": null,
+        "certificate": null
+      }
+    }
+  ],
+  "socials": [
+    {
+      "id": "email",
+      "label": "1. tailorsai123@gmail.com",
+      "href": "mailto:tailorsai123@gmail.com",
+      "hoverRotate": -3,
+      "hoverScale": 1.06,
+      "order": 1
+    },
+    {
+      "id": "linkedin",
+      "label": "2. LinkedIn",
+      "href": "https://www.linkedin.com/in/sai-tailor-764b8231a/",
+      "hoverRotate": 2,
+      "hoverScale": 1.08,
+      "order": 2
+    },
+    {
+      "id": "github",
+      "label": "3. GitHub",
+      "href": "https://github.com/Sai01tailor",
+      "hoverRotate": -2,
+      "hoverScale": 1.07,
+      "order": 3
+    },
+    {
+      "id": "leetcode",
+      "label": "4. LeetCode",
+      "href": "https://leetcode.com/u/Sai_tailor/",
+      "hoverRotate": 2,
+      "hoverScale": 1.05,
+      "order": 4
+    },
+    {
+      "id": "codeforces",
+      "label": "5. Codeforces",
+      "href": "https://codeforces.com/profile/Sai01tailor",
+      "hoverRotate": -2,
+      "hoverScale": 1.05,
+      "order": 5
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Codeforces & LeetCode",
+      "description": "Active competitive programmer. Achieved 1138 rating on Codeforces solving 150+ algorithmic problems.",
+      "order": 1,
+      "content": [
+        {
+          "id": 1,
+          "type": "heading",
+          "text": "Competitive Programming Journey"
+        },
+        {
+          "id": 2,
+          "type": "para",
+          "text": "Active participant on Codeforces and LeetCode. Achieved a peak rating of 1138 on Codeforces with 150+ algorithmic problem solutions spanning graphs, dynamic programming, number theory, greedy strategies, and complex data structures."
+        },
+        {
+          "id": 3,
+          "type": "para",
+          "text": "Regularly participating in Div. 2 and Div. 3 contests, developing strong problem analysis speed, edge-case debugging capabilities, and optimal time/space complexity intuition."
+        },
+        {
+          "id": 4,
+          "type": "heading",
+          "text": "Platform Profiles"
+        },
+        {
+          "id": 5,
+          "type": "para",
+          "text": "• Codeforces: Sai01tailor (Pupil/Active Contender)\n• LeetCode: Consistent problem solver with focus on Data Structures & Algorithms\n• Core Strengths: Graph Theory, Dynamic Programming, Binary Search, Math"
+        }
+      ],
+      "links": {
+        "codeforces": "https://codeforces.com/profile/Sai01tailor",
+        "leetcode": "https://leetcode.com/u/Sai_tailor/",
+        "certificate": null
+      }
+    },
+    {
+      "title": "Biothon 2026 Finalist",
+      "description": "Built KisaanLink, a WhatsApp marketplace for farmers, cutting out middleman markups. National Finalist.",
+      "order": 2,
+      "content": [
+        {
+          "id": 1,
+          "type": "heading",
+          "text": "Biothon 2026 — National Hackathon"
+        },
+        {
+          "id": 2,
+          "type": "para",
+          "text": "Selected as a National Finalist at Biothon 2026, competing against 500+ top engineering teams across India with KisaanLink."
+        },
+        {
+          "id": 3,
+          "type": "heading",
+          "text": "KisaanLink Overview"
+        },
+        {
+          "id": 4,
+          "type": "para",
+          "text": "A WhatsApp-integrated marketplace connecting farmers directly to buyers and agricultural equipment rental providers, eliminating language and accessibility barriers."
+        },
+        {
+          "id": 5,
+          "type": "heading",
+          "text": "Key Achievements & Impact"
+        },
+        {
+          "id": 6,
+          "type": "para",
+          "text": "• Pitched live to industry veterans and VC jury panels\n• Solved rural digital adoption using pure WhatsApp conversational UI\n• Integrated payment escrow workflows and automated receipt generation"
+        }
+      ],
+      "links": {
+        "source": "https://github.com/Sai01tailor/kissanlink-biothon",
+        "live": null,
+        "certificate": null
+      }
+    }
+  ],
+  "techStack": [
+    {
+      "name": "C++",
+      "type": "Language",
+      "order": 1
+    },
+    {
+      "name": "Python",
+      "type": "Language",
+      "order": 2
+    },
+    {
+      "name": "JavaScript",
+      "type": "Language",
+      "order": 3
+    },
+    {
+      "name": "React.js",
+      "type": "Frontend",
+      "order": 4
+    },
+    {
+      "name": "Node.js",
+      "type": "Backend",
+      "order": 5
+    },
+    {
+      "name": "Express.js",
+      "type": "Backend",
+      "order": 6
+    },
+    {
+      "name": "MongoDB",
+      "type": "Database",
+      "order": 7
+    },
+    {
+      "name": "Socket.io",
+      "type": "Real-time",
+      "order": 8
+    },
+    {
+      "name": "TensorFlow",
+      "type": "Machine Learning",
+      "order": 9
+    },
+    {
+      "name": "OpenCV",
+      "type": "Computer Vision",
+      "order": 10
+    }
+  ],
+  "skills": [
+    {
+      "title": "Core",
+      "skills": [
+        "C++",
+        "Python",
+        "JavaScript"
+      ],
+      "position": {
+        "top": "10%",
+        "left": "10%"
+      },
+      "rotation": -3,
+      "color": "#FFFFFF",
+      "order": 1
+    },
+    {
+      "title": "Web",
+      "skills": [
+        "React",
+        "Node.js",
+        "WebSockets"
+      ],
+      "position": {
+        "top": "10%",
+        "right": "10%"
+      },
+      "rotation": 2,
+      "color": "#FFFFFF",
+      "order": 2
+    },
+    {
+      "title": "AI/Vision",
+      "skills": [
+        "TensorFlow",
+        "OpenCV"
+      ],
+      "position": {
+        "bottom": "8%",
+        "left": "50%"
+      },
+      "rotation": -1.5,
+      "color": "#FFFFFF",
+      "order": 3
+    }
+  ],
+  "timeline": [
+    {
+      "title": "Active Competitive Programmer",
+      "description": "Codeforces rating 1138 & LeetCode",
+      "year": "2024",
+      "side": "left",
+      "order": 1
+    },
+    {
+      "title": "Biothon 2026 Finalist",
+      "description": "KisaanLink",
+      "year": "2026",
+      "side": "right",
+      "order": 2
+    },
+    {
+      "title": "SFOC 2.0 Finalist",
+      "description": "Smart Campus Energy Management System",
+      "year": "2024",
+      "side": "right",
+      "order": 4
+    }
+  ]
+}

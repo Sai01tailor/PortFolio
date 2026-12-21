@@ -74,7 +74,7 @@ const SketchyFilters = () => {
                     <feGaussianBlur in="displace" stdDeviation="0.5" result="blur"/>
                 </filter>
 
-                {/* Rough Paper Texture */}
+                {/* Multiply texture into the source; do not add white over text/images. */}
                 <filter id="paper-texture">
                     <feTurbulence 
                         type="fractalNoise" 
@@ -96,7 +96,7 @@ const SketchyFilters = () => {
                         operator="arithmetic" 
                         k1="0.2" 
                         k2="0.8" 
-                        k3="0.2" 
+                        k3="0"
                         k4="0"
                     />
                 </filter>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import axiosClient from '../api/axiosClient';
+import { motion as Motion } from 'motion/react';
+import portfolioClient from '../api/portfolioClient';
 import AchievementHeader from '../Components/AchievementPage/AchievementHeader';
 import AchievementCard from '../Components/AchievementPage/AchievementCard';
 import Footer from '../Components/Footer';
@@ -16,7 +16,7 @@ const Achievement = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await axiosClient.get('/api/v1/achievements');
+        const data = await portfolioClient.get('/api/v1/achievements');
         if (isMounted) {
           setAchievements(Array.isArray(data) ? data : []);
         }
@@ -39,7 +39,7 @@ const Achievement = () => {
   }, []);
 
   return (
-    <motion.div
+    <Motion.div
       className="min-h-screen w-full filter-sketchy-light bg-white border-8 pt-24 relative"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -118,7 +118,7 @@ const Achievement = () => {
         <div className="w-full px-4 sm:px-6 md:px-12 lg:px-20 py-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 md:gap-12">
             {achievements.map((item, index) => (
-              <motion.div
+              <Motion.div
                 key={item.id || index}
                 className="relative"
                 initial={{ opacity: 0, y: 50, rotate: 0 }}
@@ -171,12 +171,12 @@ const Achievement = () => {
                   className="absolute top-2 right-2 w-3 h-3 bg-red-600 rounded-full border-2 border-black z-20"
                   style={{ boxShadow: '1px 1px 2px rgba(0,0,0,0.5)' }}
                 />
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
 
           {/* The Stats Section */}
-          <motion.div
+          <Motion.div
             className="mt-16 mx-auto max-w-4xl"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -242,13 +242,13 @@ const Achievement = () => {
                 </svg>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       )}
 
       {/* Footer */}
       <Footer />
-    </motion.div>
+    </Motion.div>
   );
 };
 
