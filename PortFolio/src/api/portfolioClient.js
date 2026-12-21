@@ -1,7 +1,7 @@
 import defaults from '../data/portfolio.json'
 
 // Increment when publishing content changes so returning visitors receive them.
-export const CONTENT_VERSION = '2026-12-21.2'
+export const CONTENT_VERSION = '2026-12-21.3'
 export const STORAGE_KEY = 'sai-portfolio:content'
 const sections = ['projects', 'socials', 'achievements', 'techStack', 'skills', 'timeline']
 const requiredFields = {

@@ -104,7 +104,7 @@ const TechStack = () => {
   }, []);
 
   return (
-    <Motion.div className='m-0 p-0 min-h-[80vh] w-full filter-sketchy-light bg-white border-t-8 border-l-8 border-r-8 flex flex-col items-center justify-start md:justify-center relative'>
+    <Motion.div className='m-0 p-0 min-h-[80vh] w-full bg-white border-t-8 border-l-8 border-r-8 flex flex-col items-center justify-start md:justify-center relative'>
       {/* Mobile title — in normal flow at top */}
       <div className="block md:hidden flex items-center pt-8 pb-4">
         <TextType className='text-4xl underline font-bold text-white [text-stroke:2px_black] [-webkit-text-stroke:2px_black]' text={'Tech'} cursorCharacter='' initialDelay={700} />

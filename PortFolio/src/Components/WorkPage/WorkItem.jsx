@@ -52,8 +52,7 @@ const WorkItem = ({ name, imageSrc, description, content, links }) => {
                         borderRadius: '50px 10px 50px 10px / 10px 50px 10px 50px'
                     }}
                 >
-                    <img
-                        src={imageSrc}
+                    <img loading="lazy" decoding="async"                         src={imageSrc}
                         alt={name}
                         className="w-full h-full object-contain"
                     />

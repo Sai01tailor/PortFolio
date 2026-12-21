@@ -114,8 +114,8 @@
     },
     {
       "name": "KisaanLink",
-      "imageSrc": "/images/kisaanlink-concept.png",
-      "image": "/images/kisaanlink-concept.png",
+      "imageSrc": "/images/kisaanlink-concept.webp",
+      "image": "/images/kisaanlink-concept.webp",
       "link": "https://github.com/Sai01tailor/kissanlink-biothon",
       "description": "WhatsApp-based marketplace connecting farmers to equipment rentals. Biothon 2026 Finalist.",
       "isFeatured": true,
@@ -180,8 +180,8 @@
     },
     {
       "name": "Portfolio Website",
-      "imageSrc": "/images/portfolio-concept.png",
-      "image": "/images/portfolio-concept.png",
+      "imageSrc": "/images/portfolio-concept.webp",
+      "image": "/images/portfolio-concept.webp",
       "link": "https://github.com/Sai01tailor/portfolio",
       "description": "Brutalist hand-drawn sketchbook aesthetic portfolio built with React and Framer Motion.",
       "isFeatured": false,

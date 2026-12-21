@@ -22,7 +22,7 @@ const AboutMe = () =>{
     };
 
     return (
-        <motion.div className='m-0 p-0 min-h-screen w-full filter-sketchy-light bg-white border-8 flex flex-col items-center justify-center py-12 px-4 sm:px-6 relative'>
+        <motion.div className='m-0 p-0 min-h-screen w-full bg-white border-8 flex flex-col items-center justify-center py-12 px-4 sm:px-6 relative'>
             {/* Random Doodle 1 - Top Left */}
             <div className="absolute top-12 left-8 w-16 h-16 hidden lg:block" style={{ opacity: 0.3 }}>
                 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">

@@ -52,7 +52,8 @@
 
 /* Combination filters for more complex effects */
 .filter-sketchy-paper {
-    filter: url(#sketchy-light) url(#paper-texture);
+    /* Keep rough ink edges without a second full-card lighting pass. */
+    filter: url(#sketchy-light);
 }
 
 .filter-pencil-paper {

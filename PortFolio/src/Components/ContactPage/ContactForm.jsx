@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
+import { useState, useEffect } from 'react';
+import { motion as Motion } from 'motion/react';
 import axiosClient from '../../api/axiosClient';
 
 // Shared ruled-paper input classes
@@ -24,6 +24,14 @@ const ContactForm = () => {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'success' | 'error', text: string }
 
+  useEffect(() => {
+    // Wake the contact service while the visitor fills out the form.
+    // This never blocks page content and does not send a message.
+    const controller = new AbortController();
+    axiosClient.get('/health', { timeout: 65000, signal: controller.signal }).catch(() => {});
+    return () => controller.abort();
+  }, []);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -35,14 +43,18 @@ const ContactForm = () => {
     e.preventDefault();
     setLoading(true);
     setStatus(null);
+    const slowNotice = window.setTimeout(() => {
+      setStatus({ type: 'pending', text: 'Still sending. The message service may take a moment to wake up.' });
+    }, 8000);
 
     try {
-      await axiosClient.post('/api/v1/contact', form);
+      await axiosClient.post('/api/v1/contact', form, { timeout: 65000 });
       setStatus({ type: 'success', text: "Message sent! I'll get back to you soon ✏️" });
       setForm(INITIAL_FORM);
     } catch ({ message }) {
       setStatus({ type: 'error', text: message });
     } finally {
+      window.clearTimeout(slowNotice);
       setLoading(false);
     }
   };
@@ -50,7 +62,6 @@ const ContactForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      noValidate
       className="w-full max-w-2xl mx-auto flex flex-col gap-10 px-4 sm:px-6"
     >
       {/* Name */}
@@ -122,20 +133,20 @@ const ContactForm = () => {
 
       {/* Status message */}
       {status && (
-        <motion.p
+        <Motion.p
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           className={`text-base font-bold ${
-            status.type === 'success' ? 'text-green-700' : 'text-red-600'
+            status.type === 'success' ? 'text-green-700' : status.type === 'pending' ? 'text-black/70' : 'text-red-600'
           }`}
         >
           {status.text}
-        </motion.p>
+        </Motion.p>
       )}
 
       {/* Send button */}
       <div className="flex justify-start">
-        <motion.button
+        <Motion.button
           type="submit"
           disabled={loading}
           variants={shakeVariants}
@@ -152,7 +163,7 @@ const ContactForm = () => {
           }}
         >
           {loading ? 'Sending...' : 'Send ✉'}
-        </motion.button>
+        </Motion.button>
       </div>
     </form>
   );
